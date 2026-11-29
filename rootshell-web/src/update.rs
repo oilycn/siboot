@@ -125,8 +125,8 @@ mod tests {
         let release = |tag: &str, at: &str, pre: bool, wasm: bool| {
             let mut assets = vec![serde_json::json!({"name": "baristore-aarch64", "browser_download_url": format!("{tag}/a")})];
             if wasm {
-                assets.push(serde_json::json!({"name": "baristore.wasm", "browser_download_url": format!("{tag}/w")}));
-                assets.push(serde_json::json!({"name": "baristore.wasm.sha256", "browser_download_url": format!("{tag}/s")}));
+                assets.push(serde_json::json!({"name": "siboot.wasm", "browser_download_url": format!("{tag}/w")}));
+                assets.push(serde_json::json!({"name": "siboot.wasm.sha256", "browser_download_url": format!("{tag}/s")}));
             }
             serde_json::json!({"tag_name": tag, "published_at": at, "prerelease": pre, "draft": false, "assets": assets})
         };

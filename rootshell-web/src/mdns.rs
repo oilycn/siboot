@@ -287,7 +287,7 @@ mod tests {
         assert_eq!(records[0].4, name(full));
         assert_eq!((records[1].0.as_str(), records[1].1, records[1].2), (full, SRV, 0x8001));
         assert_eq!(&records[1].4[4..6], &51234u16.to_be_bytes());
-        assert_eq!(records[2].4, b"\x0ename=BariStore\x06ver=26");
+        assert_eq!(records[2].4, b"\x0bname=siboot\x06ver=26");
         assert_eq!((records[3].0.as_str(), records[3].1, records[3].4.as_slice()), ("siboot-1a2b.local", A, &[192, 168, 1, 20][..]));
         assert!(records.iter().all(|r| r.3 == TTL));
         assert!(parse(&ad.packet(0)).iter().all(|r| r.3 == 0));
