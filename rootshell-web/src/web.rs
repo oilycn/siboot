@@ -522,7 +522,7 @@ async fn action(app: &App, r: &Json) -> Json {
             ok("connected")
         }
         "pair" => {
-            app.spawn("Pairing", Some(json!({"action": "pair"})), |a| async move { a.pair().await });
+            app.spawn("本机配对", Some(json!({"action": "pair"})), |a| async move { a.pair().await });
             ok("started")
         }
         "login" => {

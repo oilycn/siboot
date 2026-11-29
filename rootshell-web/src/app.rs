@@ -61,6 +61,7 @@ struct Inner {
     pairing_code: String,
     /// A pairing run is advertising (the page shows where to tap).
     pairing_waiting: bool,
+    pairing_cancel: Option<oneshot::Sender<()>>,
     catalog: Vec<store::App>,
     sources: Vec<store::Source>,
     refreshing: bool,
@@ -215,7 +216,10 @@ impl App {
             // Before the next task can start: IPAs this one left unneeded.
             prune_files();
             let mut i = app.inner.lock().unwrap();
-            let t = i.task.get_or_insert_with(Task::default);
+            let Some(t) = i.task.as_mut() else {
+                logf!("task: {title} ended after dismiss");
+                return;
+            };
             t.done = true;
             t.progress = None;
             match result {
@@ -237,7 +241,16 @@ impl App {
 
     pub fn dismiss_task(&self) {
         let mut i = self.inner.lock().unwrap();
-        if i.task.as_ref().is_some_and(|t| t.done) {
+        if let Some(cancel) = i.pairing_cancel.take() {
+            let _ = cancel.send(());
+            i.pairing_waiting = false;
+            i.pairing_code.clear();
+            i.task = None;
+            return;
+        }
+        if i.task.as_ref().is_some_and(|t| t.done || t.title == "Pairing" || t.title == "本机配对") {
+            i.pairing_waiting = false;
+            i.pairing_code.clear();
             i.task = None;
         }
     }
@@ -320,10 +333,16 @@ impl App {
                 }
             }
         });
-        let result = flow::run(tx).await;
+        let (cancel_tx, cancel_rx) = oneshot::channel();
+        self.inner.lock().unwrap().pairing_cancel = Some(cancel_tx);
+        let result = tokio::select! {
+            res = flow::run(tx) => res,
+            _ = cancel_rx => Err("已取消本机配对".into()),
+        };
         watcher.abort();
         {
             let mut i = self.inner.lock().unwrap();
+            i.pairing_cancel = None;
             i.pairing_code.clear();
             i.pairing_waiting = false;
         }
@@ -1572,10 +1591,12 @@ fn stopped_task() -> Option<Task> {
     let saved: Json = serde_json::from_slice(&std::fs::read(&path).ok()?).ok()?;
     let _ = std::fs::remove_file(&path);
     let title = saved["title"].as_str()?.to_string();
-    logf!("task: {title} did not finish: BariStore stopped during it");
+    if title == "Pairing" || title == "本机配对" {
+        return None;
+    }
+    logf!("task: {title} did not finish: siboot stopped during it");
     Some(Task {
-        error: "BariStore stopped before this was done: its rootshell tab was closed or stopped (Ctrl-C), or iOS \
-                stopped rootshell in the background (Location Diary Mode keeps it running). Try again.".into(),
+        error: "siboot 在此任务完成前已停止（标签页被关闭或被系统挂起），请重试。".into(),
         retry: saved.get("retry").filter(|r| !r.is_null()).cloned(),
         title, done: true, ..Default::default()
     })

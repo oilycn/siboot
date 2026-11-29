@@ -1241,7 +1241,11 @@ async function copyLog() {
 
 // ---------------------------------------------------------------- sheets
 function openSheet(s) { sheet = s; renderSheet(); }
-function closeSheet() { sheet = null; renderSheet(); }
+function closeSheet() {
+  if (S?.task && !S?.question) { act("dismiss"); }
+  sheet = null;
+  renderSheet();
+}
 /** An in-page confirmation, in the page's own look. */
 function ask({ title, message, ok, danger, run }) { openSheet({ kind: "confirm", title, message, ok, danger, run }); }
 function confirmed() { const run = sheet?.run; closeSheet(); if (run) run(); }
@@ -1250,16 +1254,19 @@ function taskSheet(task) {
   const pct = task.progress;
   const code = S.pairing_code;
   const pairing = S.pairing_waiting && !task.done;
+  const isPairingTask = pairing || task.title === "Pairing" || task.title === "本机配对";
+  const closable = task.done || isPairingTask;
   return {
-    title: task.title, closable: task.done,
-    body: `${code && !task.done ? `<div class="muted small" style="text-align:center;margin-top:12px">Pairing code</div><div class="code">${esc(code.slice(0, 3))} ${esc(code.slice(3))}</div>` : ""}
+    title: task.title, closable,
+    body: `${code && !task.done ? `<div class="muted small" style="text-align:center;margin-top:12px">配对码</div><div class="code">${esc(code.slice(0, 3))} ${esc(code.slice(3))}</div>` : ""}
       ${task.error ? `<div class="notice bad" style="white-space:pre-wrap">${esc(task.error)}</div>` : `<p>${esc(task.step || "处理中…")}</p>`}
       ${task.done && task.next?.share?.password ? `<div class="secret">${esc(task.next.share.password)}</div>` : ""}
       ${task.done ? "" : `<div class="bar ${pct == null ? "indet" : ""}"><i style="width:${pct ?? 35}%"></i></div>`}
       ${pairing ? pairingHow() : ""}`,
-    foot: task.done ? `${task.error && task.retry ? `<button class="btn" onclick="retry()">Try again</button>` : ""}
+    foot: task.done ? `${task.error && task.retry ? `<button class="btn" onclick="retry()">重试</button>` : ""}
       ${!task.error && task.next ? `<button class="btn" onclick="nextStep()">${esc(task.next.label)}</button>` : ""}
-      <button class="btn ${task.error || task.next ? "secondary" : ""}" onclick="act('dismiss')">${task.error ? "Close" : "Done"}</button>` : "",
+      <button class="btn ${task.error || task.next ? "secondary" : ""}" onclick="act('dismiss')">${task.error ? "关闭" : "完成"}</button>`
+      : (isPairingTask ? `<button class="btn secondary" onclick="act('dismiss')">取消并关闭</button>` : ""),
   };
 }
 function questionSheet(q) {
