@@ -1,0 +1,60 @@
+name: Build siboot.wasm (rootshell)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'rootshell-web/**'
+      - '.github/workflows/build-siboot-wasm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-wasm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: rootshell-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain & wasm32-wasip1
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add wasm32-wasip1
+
+      - name: Run host tests
+        run: cargo test --locked
+
+      - name: Run WASI tests in rootshell runtime
+        env:
+          CARGO_TARGET_WASM32_WASIP1_RUNNER: node scripts/rootshell.mjs
+        run: |
+          cargo test --locked --target wasm32-wasip1 -- --test-threads=1 \
+            --skip openssl --skip csr_verifies --skip opens_ours --skip usable_p12 --skip signature_in_one_pass \
+            --skip redirects_chunks --skip a_lost_connection --skip shares_a_file --skip signs_and_packs
+
+      - name: Build siboot.wasm
+        run: cargo build --release --locked --target wasm32-wasip1
+
+      - name: Publish siboot.wasm release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp target/wasm32-wasip1/release/siboot.wasm siboot.wasm
+          sha256sum siboot.wasm > siboot.wasm.sha256
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          tag="wasm-v${version}"
+          notes="Built by CI from ${GITHUB_SHA} on $(date -u +%Y-%m-%d) for rootshell (with Gnoix Official source preloaded)."
+          if gh release view "${tag}" >/dev/null 2>&1; then
+            gh release delete "${tag}" --cleanup-tag --yes
+          fi
+          gh release create "${tag}" --latest --title "siboot WASM ${version}" --notes "$notes" --target "${GITHUB_SHA}" siboot.wasm siboot.wasm.sha256
