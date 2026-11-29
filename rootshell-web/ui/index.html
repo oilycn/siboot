@@ -1117,11 +1117,12 @@ function importPairingFile() {
     input.remove();
     if (!file) return;
     try {
-      const res = await fetch("/api/import-pairing", { method: "POST", body: file });
+      const res = await timed(T + "/api/import-pairing", { method: "POST", body: file }, 30000);
       const r = await res.json();
       if (r.ok) {
         toast("配对文件导入成功");
         await poll();
+        check();
       } else {
         toast(r.message || "配对文件导入失败");
       }

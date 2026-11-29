@@ -168,11 +168,14 @@ async fn handle(mut stream: TcpStream, app: App) -> std::io::Result<()> {
             Some(record) => {
                 let path = crate::pairing::flow::record_path();
                 match crate::state::write_private(&path, &record.to_xml()) {
-                    Ok(()) => json!({"ok": true, "udid": record.peer.udid}),
+                    Ok(()) => {
+                        app.apply_imported_pairing(&record);
+                        json!({"ok": true, "udid": record.peer.udid})
+                    }
                     Err(e) => json!({"ok": false, "message": format!("保存配对文件失败: {e}")}),
                 }
             }
-            None => json!({"ok": false, "message": "无效的配对文件：未检测到 RemotePairing 密钥字段 (private_key / identifier)。"}),
+            None => json!({"ok": false, "message": "无效的配对文件：请导入 RemotePairing 配对文件（如 Gnoix 导出的 rp_pairing_file.plist，需包含 private_key / identifier）。"}),
         };
         return respond(&mut stream, "200 OK", "application/json", reply.to_string().as_bytes()).await;
     }

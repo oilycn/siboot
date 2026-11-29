@@ -255,6 +255,23 @@ impl App {
         }
     }
 
+    pub fn apply_imported_pairing(&self, record: &crate::pairing::record::PairingRecord) {
+        let mut i = self.inner.lock().unwrap();
+        if let Some(cancel) = i.pairing_cancel.take() {
+            let _ = cancel.send(());
+        }
+        i.pairing_waiting = false;
+        i.pairing_code.clear();
+        i.task = None;
+        i.setup.paired = true;
+        if !record.peer.udid.is_empty() {
+            i.setup.udid = record.peer.udid.clone();
+        }
+        if !record.peer.name.is_empty() {
+            i.setup.device_name = record.peer.name.clone();
+        }
+    }
+
     // --- device ---------------------------------------------------------
 
     /// Wi-Fi and LocalDevVPN (session.rs `route`), noted for setup's first
