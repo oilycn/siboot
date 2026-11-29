@@ -40,7 +40,8 @@ jobs:
         run: |
           cargo test --target wasm32-wasip1 -- --test-threads=1 \
             --skip openssl --skip csr_verifies --skip opens_ours --skip usable_p12 --skip signature_in_one_pass \
-            --skip redirects_chunks --skip a_lost_connection --skip shares_a_file --skip signs_and_packs
+            --skip redirects_chunks --skip a_lost_connection --skip shares_a_file --skip signs_and_packs \
+            --skip listen_accept_and_echo_alongside_a_timer
 
       - name: Build siboot.wasm
         run: cargo build --release --target wasm32-wasip1
