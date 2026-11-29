@@ -152,6 +152,30 @@ async fn handle(mut stream: TcpStream, app: App) -> std::io::Result<()> {
                             Connection: close\r\n\r\n");
         return stream.write_all(head.as_bytes()).await;
     }
+    if method == "POST" && route.starts_with("/api/import-pairing") {
+        if length > 512 * 1024 {
+            return respond(&mut stream, "413 Too Large", "text/plain", b"").await;
+        }
+        let mut body = buf[header_end..].to_vec();
+        while body.len() < length {
+            let n = read_some(&mut stream, &mut chunk, BODY_WAIT).await?;
+            if n == 0 {
+                break;
+            }
+            body.extend_from_slice(&chunk[..n]);
+        }
+        let reply = match crate::pairing::record::PairingRecord::from_bytes(&body) {
+            Some(record) => {
+                let path = crate::pairing::flow::record_path();
+                match crate::state::write_private(&path, &record.to_xml()) {
+                    Ok(()) => json!({"ok": true, "udid": record.peer.udid}),
+                    Err(e) => json!({"ok": false, "message": format!("保存配对文件失败: {e}")}),
+                }
+            }
+            None => json!({"ok": false, "message": "无效的配对文件：未检测到 RemotePairing 密钥字段 (private_key / identifier)。"}),
+        };
+        return respond(&mut stream, "200 OK", "application/json", reply.to_string().as_bytes()).await;
+    }
     if method == "POST" && route.starts_with("/api/upload-icon") {
         // A picture for an app's icon (the page sends it square, 512 px).
         if length > 4 << 20 {

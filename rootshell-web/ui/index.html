@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>siboot</title>
+<title>siboot · Gnoix 自举商店</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root {
-  --brand: #15337F; --brand-soft: #E4EAF8; --accent: #15337F;
-  --bg: #F3F5FA; --card: #FFFFFF; --raised: #FFFFFF; --text: #0E1525; --muted: #5E6779; --line: #E3E7F0;
-  --good: #1F9D55; --warn: #B26A00; --bad: #D0342C; --chip: #EEF1F8;
-  --shadow: 0 1px 2px rgba(10,27,77,.06), 0 6px 20px rgba(10,27,77,.06);
+  --brand: #1A86F5; --brand-soft: #E0F2FE; --accent: #0284C7;
+  --bg: #F4F7FC; --card: rgba(255,255,255,.92); --raised: #FFFFFF; --text: #0F172A; --muted: #64748B; --line: rgba(148,163,184,.22);
+  --good: #16A34A; --warn: #D97706; --bad: #DC2626; --chip: #EBF1FA;
+  --shadow: 0 2px 8px rgba(15,23,42,.04), 0 10px 28px rgba(26,134,245,.07);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0A0F1E; --card: #131A2E; --raised: #182038; --text: #EEF1F8; --muted: #9AA3B8; --line: #263052;
-  --chip: #1F2846; --brand-soft: #1B2A55; --accent: #9DB4FF; --warn: #E8A33D; --shadow: none; color-scheme: dark; } }
+  --bg: #070D1A; --card: rgba(17,26,46,.88); --raised: #131D35; --text: #F1F5F9; --muted: #94A3B8; --line: rgba(148,163,184,.16);
+  --chip: #1B2742; --brand-soft: #102A4C; --accent: #38BDF8; --warn: #F59E0B; --shadow: 0 8px 24px rgba(0,0,0,.35); color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0A0F1E; --card: #131A2E; --raised: #182038; --text: #EEF1F8; --muted: #9AA3B8; --line: #263052;
-  --chip: #1F2846; --brand-soft: #1B2A55; --accent: #9DB4FF; --warn: #E8A33D; --shadow: none; color-scheme: dark; }
+  --bg: #070D1A; --card: rgba(17,26,46,.88); --raised: #131D35; --text: #F1F5F9; --muted: #94A3B8; --line: rgba(148,163,184,.16);
+  --chip: #1B2742; --brand-soft: #102A4C; --accent: #38BDF8; --warn: #F59E0B; --shadow: 0 8px 24px rgba(0,0,0,.35); color-scheme: dark; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 html, body { margin: 0; background: var(--bg); color: var(--text);
@@ -40,22 +40,22 @@ h1 { font-size: 30px; letter-spacing: -.02em; margin: 0; }
 h2 { font-size: 20px; margin: 24px 0 10px; letter-spacing: -.01em; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 12px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .card.pad { padding: 14px 16px; }
 .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 .row + .row { border-top: 1px solid var(--line); }
 .grow { flex: 1; min-width: 0; }
 .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.icon { position: relative; width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(#1A3D96, #0A1B4D);
+.icon { position: relative; width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #38BDF8, #1A86F5);
   flex: none; overflow: hidden; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 22px; }
 .icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--card); }
 .icon.big { width: 80px; height: 80px; border-radius: 19px; font-size: 32px; }
 .pill { background: var(--chip); color: var(--accent); font-weight: 700; font-size: 15px; padding: 6px 16px; border-radius: 999px; white-space: nowrap; }
 .pill.quiet { font-weight: 600; color: var(--text); }
 .btn { display: block; width: 100%; text-align: center; text-decoration: none; padding: 14px; border-radius: 14px; font-weight: 600;
-  background: linear-gradient(#1A3D96, #15337F); color: #fff; margin-top: 10px; }
-.btn.secondary { background: var(--chip); color: var(--text); }
-.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--line); }
+  background: linear-gradient(135deg, #0EA5E9, #1A86F5, #2563EB); color: #fff; margin-top: 10px; box-shadow: 0 4px 14px rgba(26,134,245,.28); }
+.btn.secondary { background: var(--chip); color: var(--text); box-shadow: none; }
+.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--line); box-shadow: none; }
 .btn:disabled { opacity: .5; }
 .link { color: var(--accent); font-weight: 600; padding: 12px 0; display: block; width: 100%; text-align: left; }
 .link.bad { color: var(--bad); }
@@ -70,7 +70,7 @@ h2 { font-size: 20px; margin: 24px 0 10px; letter-spacing: -.01em; }
 .left { font-size: 13px; font-weight: 600; margin-top: 2px; }
 .left.warn { color: var(--warn); } .left.good { color: var(--good); } .left.bad { color: var(--bad); }
 .hero { border-radius: 22px; padding: 4px 16px; color: #fff; background:
-  radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.16), transparent 60%), linear-gradient(#15337F, #0A1B4D); }
+  radial-gradient(120% 90% at 15% 0%, rgba(255,255,255,.26), transparent 60%), linear-gradient(135deg, #0EA5E9, #1A86F5, #1D4ED8); }
 .hero .row + .row { border-color: rgba(255,255,255,.14); }
 .hero .muted { color: rgba(255,255,255,.75); }
 .hero .pill { background: rgba(255,255,255,.16); color: #fff; }
@@ -330,11 +330,11 @@ function needsSetup() { return S && (!S.setup.paired || !S.setup.signed_in || !S
 
 function pairingHow() {
   return `<ol class="how small">
-    <li>Open <b>Settings › Privacy & Security › Developer Mode</b>. It is there now, even if it was not before.</li>
-    <li>Developer Mode off? Turn it on first: the device restarts. Then type <b>siboot</b> in rootshell and tap Start pairing again.</li>
-    <li>At the bottom of that page, tap <b>Pair with siboot</b> and enter your passcode.</li>
-    <li>A notification brings the 6-digit code (it shows here too): type it in Settings.</li>
-    <li>Then come back to Safari: setup goes on by itself.</li></ol>`;
+    <li>打开系统 <b>设置 › 隐私与安全性 › 开发者模式</b>（若此前未显示，发起配对后即会出现）。</li>
+    <li>若开发者模式未开启，请先打开并重启手机，重启后在 rootshell 输入 <b>siboot</b> 再次点「开始本机配对」。</li>
+    <li>滑到开发者模式页面底部，点击 <b>Pair with siboot</b> 并输入锁屏密码。</li>
+    <li>通知栏与本页会显示 6 位配对码，在设置弹窗中输入即可。</li>
+    <li>完成后返回 Safari，向导会自动进入下一步。</li></ol>`;
 }
 
 function setupView() {
@@ -342,31 +342,31 @@ function setupView() {
   const vpn = st.vpn === true, paired = st.paired, signed = st.signed_in;
   const step = !paired ? (vpn ? 2 : 1) : !signed ? 3 : 4;
   const li = (n, title, body) => `<li class="${n < step ? "done" : n === step ? "now" : ""}"><div class="grow"><b>${title}</b>${n === step ? `<div class="muted small" style="margin-top:4px">${body}</div>` : ""}</div></li>`;
-  const s1 = st.vpn == null && !vpnMessage ? `Checking Wi-Fi and LocalDevVPN…`
-    : `Join <b>Wi-Fi</b> and connect <b>LocalDevVPN</b> (App Store). siboot continues by itself.
+  const s1 = st.vpn == null && !vpnMessage ? `正在检测 Wi-Fi 与 LocalDevVPN…`
+    : `请连接 <b>Wi-Fi</b> 并开启商店版 <b>LocalDevVPN</b>（10.7.0.1 回环），检测通过后将自动继续。
      ${vpnMessage ? `<div class="notice bad">${esc(vpnMessage)}</div>` : ""}
-     <button class="btn secondary" onclick="check(true)" ${checking ? "disabled" : ""}>${checking ? "Checking…" : "Check again"}</button>`;
-  const s2 = `<b>Developer Mode</b> must be on (Settings › Privacy & Security › Developer Mode; turning it on restarts the
-     device). Not listed there? Start pairing: it appears; turn it on, and after the restart open siboot and start
-     pairing again.
-     <button class="btn" onclick="act('pair')">Start pairing</button>`;
-  const s3 = `<div style="display:flex;gap:10px;align-items:flex-start"><div class="grow">Sign in with your Apple ID. A free one is enough.</div>
-       <button class="gear" onclick="openAnisette()" aria-label="Anisette server">${GEAR}</button></div>
-     ${st.devmode === false ? `<div class="notice">Developer Mode is off: turn it on in Settings › Privacy & Security › Developer Mode (the device restarts).</div>` : ""}
-     <input class="field" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Apple ID email" value="${esc(st.email)}">
-     <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password">
-     <button class="btn" onclick="login()">Sign in</button>
-     <div class="small muted" style="margin-top:10px">Your password stays on this device and is never saved.</div>`;
+     <button class="btn secondary" onclick="check(true)" ${checking ? "disabled" : ""}>${checking ? "正在检测…" : "重新检测"}</button>`;
+  const s2 = `<b>方式一（iOS 17.4 ~ 26 / 已有配对文件）</b>：直接导入电脑或 Gnoix（<code>SibootRescue/rp_pairing_file.plist</code>）导出的配对文件，无需本机配对。<br>
+     <b>方式二（iOS 27+ 零电脑）</b>：确认已开启开发者模式后点下方「开始本机配对」。
+     <button class="btn" onclick="importPairingFile()">导入已有配对文件 (.plist / .mobiledevicepairing)</button>
+     <button class="btn secondary" onclick="act('pair')">开始本机配对 (iOS 27+)</button>`;
+  const s3 = `<div style="display:flex;gap:10px;align-items:flex-start"><div class="grow">登录你的 Apple ID（免费个人账号即可）。</div>
+       <button class="gear" onclick="openAnisette()" aria-label="Anisette 服务器">${GEAR}</button></div>
+     ${st.devmode === false ? `<div class="notice">检测到开发者模式未开启：请前往 系统设置 › 隐私与安全性 › 开发者模式 开启并重启。</div>` : ""}
+     <input class="field" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Apple ID 邮箱" value="${esc(st.email)}">
+     <input class="field" id="password" type="password" autocomplete="current-password" placeholder="密码">
+     <button class="btn" onclick="login()">登录 Apple ID</button>
+     <div class="small muted" style="margin-top:10px">账号密码仅在本机直接与苹果验证，绝不上传第三方服务器。</div>`;
   return `<div class="wrap">
-    <header class="top"><img src="logo.svg" alt=""><div class="grow"><div style="font-weight:700;font-size:20px">siboot</div><div class="muted small">Set up this device</div></div>${powerButton()}</header>
+    <header class="top"><img src="logo.svg" alt=""><div class="grow"><div style="font-weight:700;font-size:20px">siboot</div><div class="muted small">Gnoix · 零电脑设备初始化</div></div>${powerButton()}</header>
     <div class="card pad"><ol class="steps">
-      ${li(1, "Wi-Fi and LocalDevVPN", s1)}
-      ${li(2, `Pair this device`, s2)}
-      ${li(3, "Apple ID", s3)}
-      ${li(4, "Done", `<button class="btn" onclick="act('settings',{settings:{setup_done:true}})">Open the store</button>`)}
+      ${li(1, "Wi-Fi 与 LocalDevVPN", s1)}
+      ${li(2, "设备配对（导入文件或本机配对）", s2)}
+      ${li(3, "登录 Apple ID", s3)}
+      ${li(4, "准备就绪", `<button class="btn" onclick="act('settings',{settings:{setup_done:true}})">进入应用商店</button>`)}
     </ol></div>
-    ${paired ? `<div class="small muted" style="text-align:center">Paired with ${esc(st.device_name || "this device")}</div>` : ""}
-    <button class="link bad" style="text-align:center" onclick="ask({title:'Start again?', message:'siboot forgets the pairing, the Apple ID session and its settings, and setup starts from the beginning. Apps stay on the device.', ok:'Start again', danger:true, run:reset})">Start again</button>
+    ${paired ? `<div class="small muted" style="text-align:center">已配对设备：${esc(st.device_name || "本机")}</div>` : ""}
+    <button class="link bad" style="text-align:center" onclick="ask({title:'重新开始初始化？', message:'将清除当前配对记录、Apple ID 会话与设置，重新从第一步开始（已安装的 App 不受影响）。', ok:'重新开始', danger:true, run:reset})">重新开始</button>
   </div>`;
 }
 /** Setup's connection check: its last answer, and whether one runs (one at a time; a failing one takes under 2 s). */
@@ -434,8 +434,8 @@ function featuredView() {
   const present = new Set(C.apps.map(categoryOf));
   const chips = [["", "All"], ...CATEGORIES.filter(([k]) => present.has(k))];
   return `<div class="wrap">
-    ${header("Featured", `<button class="pill quiet" onclick="pickIpa()">Add IPA</button><button class="pill quiet" onclick="openSheet({kind:'sources'})">Sources</button>`)}
-    <input class="search" type="search" placeholder="Search apps" value="${esc(query)}" oninput="query=this.value;renderList()">
+    ${header("推荐", `<button class="pill quiet" onclick="pickIpa()">导入 IPA</button><button class="pill quiet" onclick="openSheet({kind:'sources'})">软件源</button>`)}
+    <input class="search" type="search" placeholder="搜索应用" value="${esc(query)}" oninput="query=this.value;renderList()">
     <div class="cats">${chips.map(([k, l]) => `<button class="cat ${category === k ? "on" : ""}" data-c="${k}" onclick="pickCategory(this.dataset.c)">${l}</button>`).join("")}</div>
     <div id="list">${listHtml()}</div>
   </div>`;
@@ -474,7 +474,7 @@ function listHtml() {
   const title = searching ? "Results" : category ? CATEGORIES.find(([k]) => k === category)[1] : "All apps";
   // The errors of the fetch that ended, not while a new one runs.
   const errors = C.refreshing ? [] : C.sources.filter((s) => s.error);
-  return `${recommended.length ? `<h2>Recommended</h2><div class="hero">${recommended.map(heroRow).join("")}</div>` : ""}
+  return `${recommended.length ? `<h2>精选推荐</h2><div class="hero">${recommended.map(heroRow).join("")}</div>` : ""}
     <h2>${title} ${C.refreshing ? '<span class="muted small">updating…</span>' : ""}</h2>
     ${apps.length ? `<div class="grid">${apps.slice(0, shown).map(tile).join("")}</div>${apps.length > shown ? '<div id="more" class="more"><span class="spin"></span></div>' : ""}`
       : `<div class="card"><div class="empty">${C.refreshing ? "Loading sources…" : "No apps match."}</div></div>`}
@@ -637,7 +637,7 @@ function installOptionsHtml(app) {
          : choices.some((c) => c.reused) ? "" : `<div class="muted small" style="margin-top:6px">No App ID of a deleted app is free to reuse.</div>`}
        ${ext && !ext.hidden ? `<div class="card" style="margin-top:8px">${toggleRow("opt:reuse_extensions", "Extensions too", `Extensions take free App IDs under the chosen one instead of new ones. ${esc(ext.note)}`, opts.reuse_extensions && ext.ok, !ext.ok)}</div>` : ""}`;
   const shown = opts.icon ? { name: app.name, icon_url: opts.icon_url } : app;
-  return `<h2>Options</h2>
+  return `<h2>设置</h2>
     <div class="card">
       ${toggleRow("opt:remove_extensions", "Remove extensions", `${freeTeam() ? "Uses fewer App IDs (a free Apple ID has 10). " : ""}Widgets and share sheets of this app stop working.`, opts.remove_extensions)}
       ${toggleRow("opt:increased_memory", "Increased Memory Limit", `More memory for emulators and LiveContainer, where the device supports it.`, opts.increased_memory)}
@@ -784,7 +784,7 @@ function pickingSheet() {
     title: "Add IPA",
     body: `<p>Choose an .ipa file.</p><div class="bar indet"><i></i></div>
       <p class="muted small">A big app takes a moment to open: iOS copies it out of Files for siboot first.</p>`,
-    foot: `<button class="btn secondary" onclick="closeSheet()">Cancel</button>`,
+    foot: `<button class="btn secondary" onclick="closeSheet()">取消</button>`,
   };
 }
 /** Sends the file to siboot, which keeps it on disk and reads the app inside. */
@@ -822,7 +822,7 @@ function uploadSheet() {
       ${sheet.reading ? `<div class="bar indet"><i></i></div><p class="muted small">Received. Reading the app…</p>`
         : `<div class="bar"><i style="width:${pct}%"></i></div>
            <p class="muted small">${sheet.sent ? `${mb(sheet.sent)} of ${mb(sheet.size)} MB${eta}` : `Sending ${mb(sheet.size)} MB to siboot…`}</p>`}`,
-    foot: `<button class="btn secondary" onclick="cancelUpload()">Cancel</button>`,
+    foot: `<button class="btn secondary" onclick="cancelUpload()">取消</button>`,
   };
 }
 function cancelUpload() { const xhr = sheet?.xhr; closeSheet(); xhr?.abort(); }
@@ -863,8 +863,8 @@ function myAppsView() {
   }).join("");
   const n = (S.updates || []).length + (S.self_update ? 1 : 0);
   return `<div class="wrap">
-    ${header("My Apps", `<button class="pill quiet" onclick="openSheet({kind:'updates'})">Updates${n ? `<span class="badge">${n}</span>` : ""}</button>
-      ${list.length ? `<button class="pill" onclick="act('refresh_all')">Refresh all</button>` : ""}`)}
+    ${header("我的应用", `<button class="pill quiet" onclick="openSheet({kind:'updates'})">Updates${n ? `<span class="badge">${n}</span>` : ""}</button>
+      ${list.length ? `<button class="pill" onclick="act('refresh_all')">全部续签</button>` : ""}`)}
     <div class="card">${apps || `<div class="empty">Apps you install from siboot appear here.<br>${freeTeam() ? "A free Apple ID keeps them for 7 days: refresh them before that." : "Refresh them before they expire."}</div>`}</div>
     ${freeTeam() ? `<div class="small muted" style="text-align:center;margin-bottom:6px">A free Apple ID can have 3 of these apps at a time. siboot itself runs in rootshell and does not count.</div>` : ""}
     ${appIdsHtml()}
@@ -876,10 +876,10 @@ function updatesSheet() {
   const rows = ups.map((u) => `<div class="row">${iconHtml({ name: u.name, icon_url: u.icon_url })}
       <div class="grow"><div class="ell" style="font-weight:600">${esc(u.name)}</div>
       <div class="ell muted small">${(u.from || "").length + u.to.length > 22 ? esc(u.to) : `${esc(u.from || "?")} → ${esc(u.to)}`}</div></div>
-      <button class="pill" data-id="${esc(u.bundle_id)}" data-name="${esc(u.name)}" onclick="closeSheet();act('update_app',{bundle_id:this.dataset.id,name:this.dataset.name})">Update</button></div>`).join("");
+      <button class="pill" data-id="${esc(u.bundle_id)}" data-name="${esc(u.name)}" onclick="closeSheet();act('update_app',{bundle_id:this.dataset.id,name:this.dataset.name})">更新</button></div>`).join("");
   const self = S.self_update ? `<div class="row"><img src="logo.svg" alt="" width="56" height="56" style="border-radius:14px">
       <div class="grow"><div style="font-weight:600">siboot</div><div class="muted small">A newer build is out (${esc(S.version)} now)</div></div>
-      <button class="pill" onclick="closeSheet();act('update')">Update</button></div>` : "";
+      <button class="pill" onclick="closeSheet();act('update')">更新</button></div>` : "";
   const body = sheet.checking ? `<div class="empty">Checking your sources…<div class="bar indet"><i></i></div></div>`
     : rows || self ? `<div class="card">${rows}${self}</div>`
     : `<div class="card"><div class="empty">No updates found.${sheet.error ? `<div class="note">${esc(sheet.error)}</div>` : ""}</div></div>`;
@@ -985,37 +985,38 @@ function optionsView() {
   const theme = set.theme || "system";
   const seg = (v, l) => `<button class="${theme === v ? "on" : ""}" data-v="${v}" onclick="setTheme(this.dataset.v)">${l}</button>`;
   const anisette = `<div class="row"><button class="link grow" style="padding:0" onclick="openAnisette()">Anisette server</button>
-      <div class="muted small ell" style="max-width:55%">${esc(set.anisette ? set.anisette.replace(/^https?:\/\//, "") : "Automatic")}</div></div>`;
+      <div class="muted small ell" style="max-width:55%">${esc(set.anisette ? set.anisette.replace(/^https?:\/\//, "") : "自动选择")}</div></div>`;
   return `<div class="wrap">
-    ${header("Options")}
+    ${header("设置")}
     <h2>Apple ID</h2>
     <div class="card">${st.signed_in ? `<div class="row"><div class="grow"><div class="ell">${esc(st.email)}</div><div class="muted small">${esc(st.team_name || st.team)}</div></div></div>
-      <div class="row"><button class="link" onclick="openCertificates()">Certificates</button></div>
+      <div class="row"><button class="link" onclick="openCertificates()">开发证书管理</button></div>
       ${anisette}
-      <div class="row"><button class="link bad" onclick="ask({title:'Sign out?', message:'siboot forgets this Apple ID session. Installed apps stay.', ok:'Sign out', danger:true, run:()=>act('sign_out')})">Sign out</button></div>`
-      : `<div class="row"><div class="grow muted">Not signed in.</div><button class="pill" onclick="act('settings',{settings:{setup_done:false}})">Sign in</button></div>${anisette}`}</div>
-    <h2>Pairing</h2>
-    <div class="card"><div class="row"><div class="grow"><div>${st.paired ? "Paired" : "Not paired"}</div>
-      <div class="muted small">${esc(st.device_name || "")}${st.devmode === false ? " · Developer Mode off" : ""}</div></div></div>
-      ${st.paired ? `<div class="row"><button class="link" onclick="exportPairing()">Export pairing file</button></div>` : ""}
-      <div class="row"><button class="link" onclick="act('pair')">Pair again</button></div></div>
-    <h2>Install options</h2>
+      <div class="row"><button class="link bad" onclick="ask({title:'退出 Apple ID？', message:'将清除本地登录会话，手机上已安装的 App 不受影响。', ok:'退出登录', danger:true, run:()=>act('sign_out')})">退出登录</button></div>`
+      : `<div class="row"><div class="grow muted">未登录 Apple ID</div><button class="pill" onclick="act('settings',{settings:{setup_done:false}})">去登录</button></div>${anisette}`}</div>
+    <h2>设备配对</h2>
+    <div class="card"><div class="row"><div class="grow"><div>${st.paired ? "已配对" : "未配对"}</div>
+      <div class="muted small">${esc(st.device_name || "")}${st.devmode === false ? " · 开发者模式未开启" : ""}</div></div></div>
+      <div class="row"><button class="link" onclick="importPairingFile()">导入配对文件 (.plist / .mobiledevicepairing)</button></div>
+      ${st.paired ? `<div class="row"><button class="link" onclick="exportPairing()">导出配对文件</button></div>` : ""}
+      <div class="row"><button class="link" onclick="act('pair')">重新本机配对 (iOS 27+)</button></div></div>
+    <h2>安装默认选项</h2>
     <div class="card">
-      ${toggleRow("remove_extensions", "Remove extensions", "Default for new installs: fewer App IDs, no widgets.", set.remove_extensions)}
-      ${toggleRow("increased_memory", "Increased Memory Limit", "Default for new installs.", set.increased_memory)}
+      ${toggleRow("remove_extensions", "默认移除扩展", "节省每周 10 个 App ID 配额，不安装小组件。", set.remove_extensions)}
+      ${toggleRow("increased_memory", "默认开启大内存限制", "为新安装的应用启用 Increased Memory Limit。", set.increased_memory)}
     </div>
-    <h2>Appearance</h2>
-    <div class="seg">${seg("system", "System")}${seg("light", "Light")}${seg("dark", "Dark")}</div>
-    <h2>About</h2>
+    <h2>外观主题</h2>
+    <div class="seg">${seg("system", "跟随系统")}${seg("light", "浅色")}${seg("dark", "深色")}</div>
+    <h2>关于与维护</h2>
     <div class="card">
       <div class="row"><div class="grow">siboot</div><div class="muted">${esc(S.version)}</div></div>
-      <div class="row"><button class="link" onclick="act('update')">Update siboot</button></div>
-      <div class="row"><button class="link" onclick="showLog()">Log</button></div>
-      <div class="row"><button class="link" onclick="confirmClearCache()">Clear cache${mbText(cacheBytes)}</button></div>
-      <div class="row"><button class="link bad" onclick="confirmClearIpas()">Clear stored IPAs${mbText(ipaBytes)}</button></div>
-      <div class="row"><button class="link bad" onclick="ask({title:'Reset siboot?', message:'siboot forgets the Apple ID session, the pairing, sources, settings and its app list, and starts setup again. Apps stay on the device.', ok:'Reset', danger:true, run:reset})">Reset siboot</button></div>
+      <div class="row"><button class="link" onclick="act('update')">检查更新 siboot</button></div>
+      <div class="row"><button class="link" onclick="showLog()">查看运行日志</button></div>
+      <div class="row"><button class="link" onclick="confirmClearCache()">清理缓存${mbText(cacheBytes)}</button></div>
+      <div class="row"><button class="link bad" onclick="confirmClearIpas()">清理已缓存 IPA${mbText(ipaBytes)}</button></div>
+      <div class="row"><button class="link bad" onclick="ask({title:'重置 siboot？', message:'将清除 Apple ID 会话、配对文件、软件源、设置与已装列表，并重新进入引导（手机上已装的 App 保留）。', ok:'确认重置', danger:true, run:reset})">重置 siboot</button></div>
     </div>
-    <p class="small muted" style="text-align:center">MIT licence. No accounts, no analytics: siboot talks only to Apple, the anisette server and the sources you add.</p>
+    <p class="small muted" style="text-align:center">MIT 开源协议 · 无账号体系、无统计上报：所有请求仅直连苹果、Anisette 与你添加的软件源。</p>
   </div>`;
 }
 /** Options › Anisette server (also the gear on setup's Apple ID step): Automatic, or one server kept, picked
@@ -1042,7 +1043,7 @@ function anisetteSheet() {
   };
   const added = anisetteAdded();
   return {
-    title: "Anisette server",
+    title: "Anisette 服务器",
     body: `<p class="muted small">Apple asks for device-identity data (anisette) at sign-in. A server makes it from a random identifier: it never sees your Apple ID or password.</p>
       <div class="seg"><button class="${select ? "" : "on"}" onclick="anisetteMode('auto')">Automatic</button>
         <button class="${select ? "on" : ""}" onclick="anisetteMode('select')">Select Anisette Server</button></div>
@@ -1103,8 +1104,32 @@ function setTheme(t) { applyTheme(t); S.settings.theme = t; render(); act("setti
 async function exportPairing() {
   const r = await act("export_pairing");
   if (!r.ok) { toast(r.message); return; }
-  openSheet({ kind: "share", file: r.file, title: "Pairing file",
-    note: `SideStore, StikDebug and other tools use this file to reach this device. Keep it private.` });
+  openSheet({ kind: "share", file: r.file, title: "配对文件",
+    note: `Gnoix、SideStore、StikDebug 等工具可使用此文件连接本设备，请妥善保管。` });
+}
+function importPairingFile() {
+  document.querySelectorAll("input.picker").forEach((i) => i.remove());
+  const input = document.createElement("input");
+  input.type = "file"; input.accept = ".plist,.mobiledevicepairing,*/*"; input.className = "picker";
+  document.body.appendChild(input);
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    input.remove();
+    if (!file) return;
+    try {
+      const res = await fetch("/api/import-pairing", { method: "POST", body: file });
+      const r = await res.json();
+      if (r.ok) {
+        toast("配对文件导入成功");
+        await poll();
+      } else {
+        toast(r.message || "配对文件导入失败");
+      }
+    } catch (e) {
+      toast("导入失败: " + e.message);
+    }
+  };
+  input.click();
 }
 /** The share sheet for a file from siboot (Save to Files, AirDrop, another app). Called
  *  straight from a tap: iOS shows the sheet only during one. */
@@ -1134,7 +1159,7 @@ function certsSheet() {
       <div class="muted small">${c.expires ? "until " + esc(dateText(c.expires, true)) : ""}${c.current ? `${c.expires ? " · " : ""}siboot signs with it` : ""}</div></div>
       <button class="pill quiet" data-serial="${esc(c.serial)}" data-name="${esc(c.name)}" onclick="revokeCert(this.dataset.serial, this.dataset.name)">Revoke</button></div>`).join("");
   return {
-    title: "Certificates",
+    title: "开发证书管理",
     body: `<p class="muted small">Your Apple ID's development certificates. It has room for only a few: when an install says it is full, revoke one you no longer use here.</p>
       <div class="card">${sheet.error ? `<div class="empty">${esc(sheet.error)}</div>` : !sheet.list ? '<div class="empty">Loading…</div>'
         : rows || '<div class="empty">None yet: siboot makes one with the first install.</div>'}</div>`,
@@ -1228,7 +1253,7 @@ function taskSheet(task) {
   return {
     title: task.title, closable: task.done,
     body: `${code && !task.done ? `<div class="muted small" style="text-align:center;margin-top:12px">Pairing code</div><div class="code">${esc(code.slice(0, 3))} ${esc(code.slice(3))}</div>` : ""}
-      ${task.error ? `<div class="notice bad" style="white-space:pre-wrap">${esc(task.error)}</div>` : `<p>${esc(task.step || "Working…")}</p>`}
+      ${task.error ? `<div class="notice bad" style="white-space:pre-wrap">${esc(task.error)}</div>` : `<p>${esc(task.step || "处理中…")}</p>`}
       ${task.done && task.next?.share?.password ? `<div class="secret">${esc(task.next.share.password)}</div>` : ""}
       ${task.done ? "" : `<div class="bar ${pct == null ? "indet" : ""}"><i style="width:${pct ?? 35}%"></i></div>`}
       ${pairing ? pairingHow() : ""}`,
@@ -1243,7 +1268,7 @@ function questionSheet(q) {
   if (q.kind === "open") {
     return { title: q.title, body: `<p class="muted">${esc(q.message)}</p>
       <a class="btn" href="${esc(q.options[1])}" onclick="answer(${q.id}, 'opened')">${esc(q.options[0])}</a>
-      <button class="btn secondary" onclick="answer(${q.id}, null)">Cancel</button>` };
+      <button class="btn secondary" onclick="answer(${q.id}, null)">取消</button>` };
   }
   const body = q.kind === "choice"
     ? q.options.map((o) => `<button class="btn ${o === "Cancel" ? "secondary" : ""}" data-v="${esc(o)}" onclick="answer(${q.id}, this.dataset.v)">${esc(o)}</button>`).join("")
@@ -1252,7 +1277,7 @@ function questionSheet(q) {
        <button class="btn" onclick="answer(${q.id}, $('#answer').value)">Continue</button>
        ${code && (q.options || []).length ? `<div class="muted small" style="margin:14px 0 6px">No code? Get it another way:</div>
          ${q.options.map((o) => { const [v, l] = o.split("\t"); return `<button class="btn secondary" data-v="${esc(v)}" onclick="answer(${q.id}, this.dataset.v)">${esc(l || v)}</button>`; }).join("")}` : ""}
-       <button class="btn secondary" onclick="answer(${q.id}, null)">Cancel</button>`;
+       <button class="btn secondary" onclick="answer(${q.id}, null)">取消</button>`;
   return { title: q.title, body: `<p class="muted">${esc(q.message)}</p>${body}` };
 }
 function sheetParts() {
@@ -1269,7 +1294,7 @@ function sheetParts() {
     case "confirm": return { key: "confirm", closable: true, title: sheet.title,
       body: `<p class="muted">${esc(sheet.message)}</p>`,
       foot: `<button class="btn ${sheet.danger ? "danger" : ""}" onclick="confirmed()">${esc(sheet.ok)}</button>
-        <button class="btn secondary" onclick="closeSheet()">Cancel</button>` };
+        <button class="btn secondary" onclick="closeSheet()">取消</button>` };
     case "log": return { key: "log", closable: true, title: "Log",
       body: `<p class="muted small">No password, token or key is in here.</p><textarea class="log" readonly>${esc(sheet.text)}</textarea>`,
       foot: `<button class="btn" onclick="copyLog()">Copy</button><button class="btn secondary" onclick="showLog(true)">Run checks</button>` };

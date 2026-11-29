@@ -122,10 +122,17 @@ impl PairingRecord {
         let host = HostIdentity::from_dict(&d)?;
         let text = |k: &str| d.get(k).and_then(Value::as_string).unwrap_or("").to_string();
         let data = |k: &str| d.get(k).and_then(Value::as_data).map(<[u8]>::to_vec).unwrap_or_default();
+        let udid = {
+            let p = text("peer_udid");
+            if !p.is_empty() { p } else {
+                let u = text("UDID");
+                if !u.is_empty() { u } else { text("udid") }
+            }
+        };
         Some(PairingRecord {
             host,
             peer: Peer {
-                udid: text("peer_udid"),
+                udid,
                 identifier: text("peer_identifier"),
                 name: text("peer_name"),
                 model: text("peer_model"),
