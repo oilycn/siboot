@@ -32,18 +32,18 @@ jobs:
           rustup target add wasm32-wasip1
 
       - name: Run host tests
-        run: cargo test --locked
+        run: cargo test
 
       - name: Run WASI tests in rootshell runtime
         env:
           CARGO_TARGET_WASM32_WASIP1_RUNNER: node scripts/rootshell.mjs
         run: |
-          cargo test --locked --target wasm32-wasip1 -- --test-threads=1 \
+          cargo test --target wasm32-wasip1 -- --test-threads=1 \
             --skip openssl --skip csr_verifies --skip opens_ours --skip usable_p12 --skip signature_in_one_pass \
             --skip redirects_chunks --skip a_lost_connection --skip shares_a_file --skip signs_and_packs
 
       - name: Build siboot.wasm
-        run: cargo build --release --locked --target wasm32-wasip1
+        run: cargo build --release --target wasm32-wasip1
 
       - name: Publish siboot.wasm release
         env:
